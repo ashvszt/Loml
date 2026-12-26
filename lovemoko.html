@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2d0336">
+
+    <title>Hello to my beautiful baby</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: rgb(45, 3, 54);
+            font-family: Arial, sans-serif;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* video */
+
+        .my-video {
+            display: block;
+            width: 100%;
+            max-height: 70vh;
+            margin: 0 auto 25px;
+            border: 3px solid violet;
+            border-radius: 18px;
+            box-shadow: 0 0 20px lightpink;
+            background: #25002d;
+        }
+
+        /* letter */
+
+        .intro-section {
+            min-height: 100vh;
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 20px 25px 60px;
+        }
+
+        .intro-content {
+            width: 100%;
+            max-width: 700px;
+            text-align: center;
+        }
+
+        .intro-content h1 {
+            color: violet;
+            font-size: 32px;
+            margin: 0 0 25px;
+        }
+
+        .letter {
+            color: #f5d9f5;
+            font-size: 17px;
+            line-height: 1.9;
+            text-align: justify;
+        }
+
+        .letter p {
+            margin: 0 0 22px;
+        }
+
+        .heart {
+            color: lightpink;
+            font-size: 30px;
+            margin-top: 20px;
+        }
+
+        .scroll-text {
+            color: lightpink;
+            margin-top: 45px;
+            animation: float 2s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(10px);
+            }
+        }
+
+        /* pic sec */
+
+        .gallery-section {
+            min-height: 100vh;
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 70px 20px 100px;
+            text-align: center;
+            background: linear-gradient(180deg, rgb(45, 3, 54), rgb(89, 1, 108));
+        }
+
+        .gallery-section h2 {
+            color: violet;
+            font-size: 28px;
+            margin: 0 0 12px;
+        }
+
+        .gallery-description,
+        .swipe-hint {
+            color: lightpink;
+        }
+
+        .gallery-description {
+            margin: 0 0 25px;
+        }
+
+        /* cards */
+
+        .card-stack {
+            position: relative;
+            width: min(280px, calc(100vw - 50px));
+            height: 390px;
+            margin: 20px auto 30px;
+            isolation: isolate;
+        }
+
+        .card {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            padding: 12px;
+            background: white;
+            border: 3px solid violet;
+            border-radius: 18px;
+            box-shadow: 5px 5px 20px lightpink;
+            text-align: center;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: pan-y;
+            cursor: grab;
+            transition: transform 0.3s ease;
+        }
+
+        .card:active {
+            cursor: grabbing;
+        }
+
+        .card img,
+        .card video {
+            display: block;
+            width: 100%;
+            height: 270px;
+            object-fit: cover;
+            border: 2px solid lightpink;
+            border-radius: 12px;
+            pointer-events: none;
+            -webkit-user-drag: none;
+        }
+
+        .card h3 {
+            color: violet;
+            margin: 12px 0 8px;
+        }
+
+        .card p {
+            color: #b76e9b;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .tap-hint {
+            color: #a878b5;
+            font-size: 11px;
+            margin-top: 8px;
+        }
+
+        .swipe-hint {
+            margin: 18px 0 0;
+        }
+
+        /* flower */
+
+        .flower-section { padding: 60px 20px; text-align: center; background: rgb(89, 1, 108); }
+        .flower-section h2 { color: violet; margin: 0 0 10px; }
+        .flower-section p { color: lightpink; }
+        .flower { position: relative; width: 300px; height: 300px; margin: 20px auto; }
+        .petal {
+            position: absolute; left: 120px; top: 40px; width: 60px; height: 110px; padding: 0;
+            border: 2px solid violet; border-radius: 50%; cursor: pointer;
+            background: linear-gradient(#ffd6e7, #ff8fc0);
+            transform-origin: 50% 100%; transform: rotate(var(--r));
+            transition: transform 1s ease-in, opacity 1s ease-in;
+        }
+        .petal.fallen { transform: translateY(260px) rotate(calc(var(--r) + 140deg)); opacity: 0; pointer-events: none; }
+        .flower-center {
+            position: absolute; left: 115px; top: 115px; width: 70px; height: 70px;
+            border-radius: 50%; background: gold; font-size: 32px; line-height: 70px;
+        }
+        .flower-message { min-height: 60px; max-width: 420px; margin: 20px auto; font-size: 18px; line-height: 1.6; }
+        .flower-reset {
+            padding: 10px 22px; border: 2px solid violet; border-radius: 20px;
+            background: transparent; color: white; cursor: pointer;
+        }
+
+        /* final section */
+
+        .ending {
+            padding: 60px 20px;
+            text-align: center;
+            background: rgb(45, 3, 54);
+        }
+
+        .ending h2 {
+            color: violet;
+        }
+
+        .ending p {
+            color: lightpink;
+        }
+
+        /* IMAGE POPUP */
+
+        .image-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: rgba(20, 0, 25, 0.90);
+            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+        }
+
+        .image-modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            position: relative;
+            width: min(100%, 460px);
+            max-height: 90vh;
+            max-height: 90svh;
+            overflow-y: auto;
+            background: white;
+            border: 3px solid violet;
+            border-radius: 20px;
+            box-shadow: 0 0 30px lightpink;
+            animation: popup 0.25s ease;
+        }
+
+        @keyframes popup {
+            from {
+                opacity: 0;
+                transform: scale(0.88);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .modal-image {
+            display: block;
+            width: 100%;
+            max-height: 65vh;
+            object-fit: contain;
+            background: #25002d;
+        }
+
+        .modal-caption {
+            padding: 18px 20px 22px;
+            text-align: center;
+        }
+
+        .modal-caption h3 {
+            color: violet;
+            font-size: 22px;
+            margin: 5px 0 12px;
+        }
+
+        .modal-caption p {
+            color: #b76e9b;
+            font-size: 15px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(45, 3, 54, 0.88);
+            color: white;
+            font-size: 27px;
+            line-height: 1;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .close-modal:focus-visible {
+            outline: 3px solid lightpink;
+            outline-offset: 3px;
+        }
+
+        /* TABLETS */
+
+        @media (max-width: 768px) {
+            .intro-section { padding: 20px 30px 60px; }
+            .intro-content { max-width: 600px; }
+            .intro-content h1 { font-size: 30px; }
+            .letter { font-size: 16px; line-height: 1.8; }
+            .gallery-section { padding: 60px 20px 80px; }
+        }
+
+        /* MOBILE PHONES */
+
+        @media (max-width: 480px) {
+            .intro-section { padding: 18px 22px 45px; }
+            .intro-content h1 { font-size: 25px; line-height: 1.4; }
+            .letter { font-size: 15px; line-height: 1.9; text-align: left; }
+            .letter p { margin-bottom: 20px; }
+            .heart { font-size: 27px; }
+            .scroll-text { font-size: 13px; margin-top: 35px; }
+            .gallery-section { padding: 55px 15px 70px; }
+            .gallery-section h2 { font-size: 23px; }
+            .gallery-description { font-size: 13px; }
+            .card-stack { width: min(280px, calc(100vw - 50px)); height: 370px; margin: 20px auto; }
+            .card { padding: 10px; border-radius: 16px; }
+            .card img, .card video { height: 250px; border-radius: 10px; }
+            .card h3 { font-size: 17px; }
+            .card p { font-size: 12px; }
+            .swipe-hint { font-size: 13px; }
+            .ending { padding: 55px 20px; }
+            .ending h2 { font-size: 24px; }
+            .ending p { font-size: 14px; }
+            .image-modal { padding: 14px; }
+            .modal-content { width: 100%; max-height: 88vh; max-height: 88svh; }
+            .modal-image { max-height: 58vh; }
+            .modal-caption h3 { font-size: 19px; }
+            .modal-caption p { font-size: 14px; }
+        }
+
+        /* VERY SMALL PHONES */
+
+        @media (max-width: 350px) {
+            .intro-content h1 { font-size: 22px; }
+            .letter { font-size: 14px; }
+            .card-stack { width: calc(100vw - 55px); height: 350px; }
+            .card img, .card video { height: 225px; }
+        }
+
+        /* MOBILE LANDSCAPE */
+
+        @media (max-height: 500px) and (orientation: landscape) {
+            .intro-section { min-height: auto; padding: 16px 25px 45px; }
+            .gallery-section { min-height: auto; padding: 45px 20px 70px; }
+            .modal-content { max-height: 94vh; }
+            .modal-image { max-height: 55vh; }
+        }
+
+        /* smooth scroll effects */
+
+        .scroll-text { display: block; text-decoration: none; }
+        .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.9s ease, transform 0.9s ease; }
+        .reveal.visible { opacity: 1; transform: none; }
+
+        /* petal popup */
+
+        .petal-box { padding: 25px 22px; text-align: center; max-width: 360px; }
+        .petal-box p { color: #8a3f75; font-size: 19px; line-height: 1.6; }
+        .petal-box .petal-close { background: violet; color: #2d0336; }
+
+        .modal-image[hidden] { display: none; }
+
+    </style>
+</head>
+
+<body>
+
+    <section class="intro-section">
+
+        <div class="intro-content">
+
+            <video class="my-video" autoplay muted controls playsinline preload="auto">
+                <source src="video.mp4" type="video/mp4">
+                Your browser can't play this video.
+            </video>
+
+            <h1>Hello to my beautiful baby</h1>
+
+            <div class="letter">
+
+                <p>
+                    Hello my love! I made this little website
+                    just for you. I wanted to make something
+                    special where I could express how much
+                    you mean to me.
+                </p>
+
+                <p>
+                    You are one of the most beautiful parts
+                    of my life. Every moment with you is
+                    something I want to treasure.
+                </p>
+
+                <p>
+                    Thank you for being here, for making
+                    me smile, and for giving me so many
+                    reasons to be happy.
+                </p>
+
+                <p>
+                    There are still so many things I want
+                    to tell you, so many memories I want
+                    to make, and so many moments I want
+                    to spend with you.
+                </p>
+
+                <!-- ADD MORE PARAGRAPHS HERE -->
+
+                <p>
+                    I hope this little surprise makes you smile.
+                    I love you so much!
+                </p>
+
+            </div>
+
+            <div class="heart">♥</div>
+
+            <a class="scroll-text" href="#memories">
+                Scroll down for a little surprise ↓
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- SECOND SECTION: PICTURE CARDS -->
+
+    <section class="gallery-section" id="memories">
+
+        <h2>Our Little Memories</h2>
+
+        <p class="gallery-description">
+            Every picture has a special place in my heart.
+        </p>
+
+        <div class="card-stack" id="cardStack">
+
+            <div class="card">
+                <img src="first.jpg" alt="Picture 1">
+                <h3>My Favorite Person</h3>
+                <p>You make my world brighter </p>
+            </div>
+
+            <div class="card">
+                <img src="second.jpg" alt="Picture 2">
+                <h3>Beautiful Memories</h3>
+                <p>Every moment with you is special </p>
+            </div>
+
+            <div class="card">
+                <img src="last.png" alt="Picture 3">
+                <h3>My Happiness</h3>
+                <p>You are my favorite smile </p>
+            </div>
+
+            <div class="card">
+                <video autoplay muted loop playsinline preload="auto" aria-label="Video memory">
+                    <source src="card.mp4" type="video/mp4">
+                </video>
+                <h3>My Everything</h3>
+                <p>I am lucky to have you 🌸</p>
+            </div>
+
+            <div class="card">
+                <img src="picture5.jpg" alt="Picture 5">
+                <h3>Always You</h3>
+                <p>And it will always be you </p>
+            </div>
+
+        </div>
+
+        <p class="tap-hint">
+            Tap the front card to see the full picture and message.
+        </p>
+
+        <p class="swipe-hint">
+            ← Swipe left or right to see more memories →
+        </p>
+
+    </section>
+
+
+    <!-- FLOWER SECTION -->
+
+    <section class="flower-section">
+        <h2>Pick a Petal 🌸</h2>
+        <p>Tap a petal to reveal a message.</p>
+        <div class="flower" id="flower">
+            <div class="flower-center">♥</div>
+        </div>
+                <button class="flower-reset" id="flowerReset" type="button">Bloom again</button>
+    </section>
+
+
+    <!-- PETAL POPUP -->
+
+    <div class="image-modal" id="petalModal">
+        <div class="modal-content petal-box" role="dialog" aria-modal="true" aria-label="Petal message">
+            <div class="heart">♥</div>
+            <p id="flowerMessage"></p>
+            <button class="flower-reset petal-close" id="petalClose" type="button">Close</button>
+        </div>
+    </div>
+
+
+    <!-- LAST SECTION -->
+
+    <section class="ending">
+
+        <h2>I Love You!</h2>
+
+        <p>Thank you for being my favorite person.</p>
+
+    </section>
+
+
+    <!-- IMAGE POPUP -->
+
+    <div class="image-modal" id="imageModal" aria-hidden="true">
+
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+
+            <button class="close-modal" id="closeModal" type="button" aria-label="Close picture">
+                &times;
+            </button>
+
+            <img src="" alt="Selected memory" class="modal-image" id="modalImage">
+
+            <video class="modal-image" id="modalVideo" controls playsinline hidden></video>
+
+            <div class="modal-caption">
+                <h3 id="modalTitle">Picture title</h3>
+                <p id="modalText">Picture description</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const stack = document.getElementById("cardStack");
+
+        let startX = 0;
+        let moveX = 0;
+        let activeCard = null;
+        let activePointer = null;
+        let isAnimating = false;
+        let suppressClick = false;
+
+        // POPUP ELEMENTS
+
+        const imageModal = document.getElementById("imageModal");
+        const modalImage = document.getElementById("modalImage");
+        const modalVideo = document.getElementById("modalVideo");
+        const modalTitle = document.getElementById("modalTitle");
+        const modalText = document.getElementById("modalText");
+        const closeModal = document.getElementById("closeModal");
+
+        let previousBodyOverflow = "";
+
+        // ARRANGE CARDS FROM FRONT TO BACK
+
+        function updateStack() {
+            const cards = stack.querySelectorAll(".card");
+
+            cards.forEach((card, index) => {
+                card.style.zIndex = cards.length - index;
+                card.style.transform =
+                    `translateY(${index * 12}px) scale(${1 - index * 0.05})`;
+                card.style.pointerEvents = index === 0 ? "auto" : "none";
+            });
+        }
+
+        // OPEN THE POPUP
+
+        function openPopup(card) {
+            const image = card.querySelector("img");
+            const video = card.querySelector("video");
+            const title = card.querySelector("h3");
+            const description = card.querySelector("p");
+
+            if (!image && !video) return;
+
+            // pause the video while a picture is open
+            document.querySelector(".my-video").pause();
+
+            modalImage.hidden = !image;
+            modalVideo.hidden = !video;
+
+            if (image) {
+                modalImage.src = image.src;
+                modalImage.alt = image.alt || "Selected memory";
+            } else {
+                modalVideo.src = video.currentSrc;
+                modalVideo.play().catch(() => {});
+            }
+
+            modalTitle.textContent =
+                title ? title.textContent : "A special memory";
+
+            modalText.textContent =
+                description ? description.textContent : "A memory I want to keep forever.";
+
+            previousBodyOverflow = document.body.style.overflow;
+
+            imageModal.classList.add("show");
+            imageModal.setAttribute("aria-hidden", "false");
+            document.body.style.overflow = "hidden";
+            closeModal.focus();
+        }
+
+        // CLOSE THE POPUP
+
+        function hidePopup() {
+            modalVideo.pause();
+            imageModal.classList.remove("show");
+            imageModal.setAttribute("aria-hidden", "true");
+            document.body.style.overflow = previousBodyOverflow;
+        }
+
+        // INITIAL CARD ORDER
+
+        updateStack();
+
+        // START DRAGGING THE FRONT CARD
+
+        stack.addEventListener("pointerdown", function(e) {
+            if (isAnimating || imageModal.classList.contains("show")) return;
+            if (e.pointerType === "mouse" && e.button !== 0) return;
+
+            const card = e.target.closest(".card");
+
+            if (!card || card !== stack.firstElementChild) return;
+
+            activeCard = card;
+            activePointer = e.pointerId;
+            startX = e.clientX;
+            moveX = 0;
+            card.style.transition = "none";
+            card.setPointerCapture(e.pointerId);
+        });
+
+        // MOVE THE FRONT CARD
+
+        stack.addEventListener("pointermove", function(e) {
+            if (!activeCard || e.pointerId !== activePointer) return;
+
+            moveX = e.clientX - startX;
+            activeCard.style.transform =
+                `translateX(${moveX}px) rotate(${moveX / 15}deg)`;
+        });
+
+        // RELEASE THE CARD
+
+        stack.addEventListener("pointerup", function(e) {
+            if (!activeCard || e.pointerId !== activePointer) return;
+
+            const card = activeCard;
+            const distance = moveX;
+
+            activeCard = null;
+            activePointer = null;
+
+            // prevent accidental clicks after a swipe
+            suppressClick = Math.abs(distance) > 8;
+
+            if (suppressClick) {
+                window.setTimeout(() => {
+                    suppressClick = false;
+                }, 400);
+            }
+
+            // swipe
+            if (Math.abs(distance) > 100) {
+                isAnimating = true;
+
+                const direction = distance > 0 ? 1 : -1;
+
+                card.style.transition = "transform 0.35s ease";
+                card.style.transform =
+                    `translateX(${direction * (window.innerWidth + 300)}px) rotate(${direction * 30}deg)`;
+
+                function finishSwipe(event) {
+                    if (event.target !== card) return;
+                    if (event.propertyName !== "transform") return;
+
+                    card.removeEventListener("transitionend", finishSwipe);
+
+                    // move to the back
+                    card.style.transition = "none";
+                    stack.appendChild(card);
+                    updateStack();
+                    void card.offsetWidth;
+                    card.style.transition = "transform 0.3s ease";
+                    isAnimating = false;
+                }
+
+                card.addEventListener("transitionend", finishSwipe);
+
+            } else {
+
+                // back to origin
+                card.style.transition = "transform 0.3s ease";
+                updateStack();
+
+            }
+        });
+
+        // HANDLE CANCELLED TOUCH
+
+        stack.addEventListener("pointercancel", function(e) {
+            if (!activeCard || e.pointerId !== activePointer) return;
+
+            activeCard.style.transition = "transform 0.3s ease";
+            activeCard = null;
+            activePointer = null;
+            suppressClick = true;
+
+            window.setTimeout(() => {
+                suppressClick = false;
+            }, 400);
+
+            updateStack();
+        });
+
+        // CLICK THE FRONT CARD TO OPEN THE PICTURE
+
+        stack.addEventListener("click", function(e) {
+            if (suppressClick || isAnimating || imageModal.classList.contains("show")) return;
+
+            const card = e.target.closest(".card");
+
+            if (!card || card !== stack.firstElementChild) return;
+
+            openPopup(card);
+        });
+
+        // CLOSE BUTTON
+
+        closeModal.addEventListener("click", hidePopup);
+
+        // CLICK OUTSIDE THE POPUP
+
+        imageModal.addEventListener("click", function(e) {
+            if (e.target === imageModal) {
+                hidePopup();
+            }
+        });
+
+        // ESCAPE KEY
+
+        document.addEventListener("keydown", function(e) {
+            if (e.key === "Escape" && imageModal.classList.contains("show")) {
+                hidePopup();
+            }
+        });
+
+        // FLOWER: change the messages here (one petal per message)
+
+        const petalMessages = [
+            "I love your smile.",
+            "You make my days better.",
+            "I'm so proud of you.",
+            "You are my favorite person.",
+            "I love the way you care.",
+            "You feel like home to me.",
+            "I can't wait to make more memories with you.",
+            "I love you, today and always. ❤️"
+        ];
+
+        const flower = document.getElementById("flower");
+        const flowerMessage = document.getElementById("flowerMessage");
+        let nextMessage = 0;
+
+        const petalModal = document.getElementById("petalModal");
+
+        function hidePetalPopup() {
+            petalModal.classList.remove("show");
+            document.body.style.overflow = "";
+        }
+
+        document.getElementById("petalClose").addEventListener("click", hidePetalPopup);
+        petalModal.addEventListener("click", e => {
+            if (e.target === petalModal) hidePetalPopup();
+        });
+        document.addEventListener("keydown", e => {
+            if (e.key === "Escape" && petalModal.classList.contains("show")) hidePetalPopup();
+        });
+
+        petalMessages.forEach((_, i) => {
+            const petal = document.createElement("button");
+            petal.type = "button";
+            petal.className = "petal";
+            petal.setAttribute("aria-label", "Pick petal " + (i + 1));
+            petal.style.setProperty("--r", (i * 360 / petalMessages.length) + "deg");
+
+            petal.addEventListener("click", () => {
+                petal.classList.add("fallen");
+                petal.disabled = true;
+                flowerMessage.textContent = petalMessages[nextMessage++];
+
+                // let the petal start falling, then show the popup
+                window.setTimeout(() => {
+                    petalModal.classList.add("show");
+                    document.body.style.overflow = "hidden";
+                    document.getElementById("petalClose").focus();
+                }, 500);
+            });
+
+            flower.prepend(petal);
+        });
+
+        document.getElementById("flowerReset").addEventListener("click", () => {
+            flower.querySelectorAll(".petal").forEach(petal => {
+                petal.classList.remove("fallen");
+                petal.disabled = false;
+            });
+            nextMessage = 0;
+        });
+
+        // FADE IN SECTIONS WHILE SCROLLING
+
+        if ("IntersectionObserver" in window) {
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll(".gallery-section, .flower-section, .ending").forEach(section => {
+                section.classList.add("reveal");
+                observer.observe(section);
+            });
+        }
+
+        csetTimeout(() => {
+    const label = cardVideo.closest(".card").querySelector("p");
+
+    if (cardVideo.networkState === 3) {
+        label.textContent = "TEST: card.mp4 not found or unsupported";
+    } else if (cardVideo.videoWidth === 0) {
+        label.textContent = "TEST: no picture loaded (check format)";
+    } else {
+        label.textContent = "TEST: video is OK " +
+            cardVideo.videoWidth + "x" + cardVideo.videoHeight;
+    }
+}, 4000);
+    </script>
+
+</body>
+</html>

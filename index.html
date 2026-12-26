@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hi Babyyyyyyy</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            width: 100%;
+            height: 100vh;
+            height: 100svh;
+            overflow: hidden;
+            background: black;
+            font-family: Arial, sans-serif;
+        }
+
+        /* vid container*/
+
+        .scene {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: black;
+        }
+
+        .video-frame {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: black;
+        }
+
+        /* CARTOON EXIT */
+
+        .video-frame.cartoon-exit {
+            animation: cartoonExit 1.4s ease-in forwards;
+        }
+
+        @keyframes cartoonExit {
+
+            0% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+
+            15% {
+                transform: scale(1.1, 0.85) rotate(-4deg);
+            }
+
+            30% {
+                transform: scale(0.85, 1.15) rotate(5deg);
+            }
+
+            45% {
+                transform: scale(1.05, 0.9) rotate(-7deg);
+            }
+
+            65% {
+                transform: scale(0.5) rotate(20deg);
+                border-radius: 50%;
+            }
+
+            85% {
+                transform: scale(0.25) rotate(-30deg);
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: scale(0) rotate(360deg);
+                opacity: 0;
+            }
+
+        }
+
+        /* COMIC  */
+
+        .transition-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background:
+                repeating-conic-gradient(
+                    from 0deg,
+                    #ffb6df 0deg 10deg,
+                    #b45bff 10deg 20deg,
+                    #67109b 20deg 30deg
+                );
+
+            opacity: 0;
+            visibility: hidden;
+
+            transition: opacity 0.3s ease;
+        }
+
+        .transition-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* white design bable */
+
+        .comic-bubble {
+            position: relative;
+            z-index: 5;
+
+            padding: 25px 35px;
+
+            background: white;
+            border: 5px solid black;
+            border-radius: 25px;
+
+            box-shadow: 8px 8px 0 black;
+
+            text-align: center;
+
+            transform: scale(0) rotate(-15deg);
+        }
+
+        .transition-overlay.show .comic-bubble {
+            animation: bubblePop 0.7s 0.15s
+                cubic-bezier(0.2, 1.8, 0.4, 1) forwards;
+        }
+
+        @keyframes bubblePop {
+
+            0% {
+                transform: scale(0) rotate(-15deg);
+            }
+
+            60% {
+                transform: scale(1.2) rotate(8deg);
+            }
+
+            80% {
+                transform: scale(0.9) rotate(-5deg);
+            }
+
+            100% {
+                transform: scale(1) rotate(0deg);
+            }
+
+        }
+
+        /* POOF TEXT */
+
+        .poof {
+            color: #a020f0;
+            font-size: clamp(40px, 10vw, 75px);
+            font-weight: 1000;
+            font-style: italic;
+
+            -webkit-text-stroke: 2px black;
+            text-shadow: 4px 4px 0 #ff91cf;
+
+            margin: 0;
+        }
+
+        .comic-bubble p {
+            color: #700b8a;
+            font-weight: bold;
+            font-size: 15px;
+            margin: 10px 0 0;
+        }
+
+        /* CARTOON STARS */
+
+        .spark {
+            position: absolute;
+            color: white;
+            font-size: clamp(35px, 8vw, 75px);
+            text-shadow: 3px 3px 0 #ff69bd;
+            opacity: 0;
+        }
+
+        .spark.one {
+            top: 15%;
+            left: 15%;
+        }
+
+        .spark.two {
+            top: 20%;
+            right: 15%;
+        }
+
+        .spark.three {
+            bottom: 15%;
+            left: 20%;
+        }
+
+        .spark.four {
+            bottom: 18%;
+            right: 18%;
+        }
+
+        .transition-overlay.show .spark {
+            animation: starPop 0.7s ease-out forwards;
+        }
+
+        .transition-overlay.show .spark.two {
+            animation-delay: 0.1s;
+        }
+
+        .transition-overlay.show .spark.three {
+            animation-delay: 0.2s;
+        }
+
+        .transition-overlay.show .spark.four {
+            animation-delay: 0.3s;
+        }
+
+        @keyframes starPop {
+
+            0% {
+                opacity: 0;
+                transform: scale(0) rotate(0deg);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.4) rotate(100deg);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(180deg);
+            }
+
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 480px) {
+
+            .comic-bubble {
+                width: 85%;
+                padding: 20px 15px;
+            }
+
+            .comic-bubble p {
+                font-size: 13px;
+            }
+
+        }
+
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .video-frame.cartoon-exit {
+                animation-duration: 0.5s;
+            }
+
+            .transition-overlay.show .comic-bubble {
+                animation-duration: 0.3s;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="scene">
+
+        <!-- intro -->
+
+        <div class="video-frame" id="videoFrame">
+
+            <video id="introVideo" autoplay playsinline preload="auto">
+
+                <source src="intro2.mp4" type="video/mp4">
+
+            </video>
+
+        </div>
+
+
+        <!-- transition-->
+
+        <div class="transition-overlay" id="transitionOverlay">
+
+            <span class="spark one">✦</span>
+            <span class="spark two">★</span>
+            <span class="spark three">✧</span>
+            <span class="spark four">✨</span>
+
+            <div class="comic-bubble">
+
+                <h1 class="poof">BULAGA!</h1>
+
+                <p>Something special is waiting for you!</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        const video = document.getElementById("introVideo");
+
+        const videoFrame = document.getElementById("videoFrame");
+
+        const transitionOverlay =
+            document.getElementById("transitionOverlay");
+
+        let transitionStarted = false;
+
+
+        // start trans
+
+        function startTransition() {
+
+            if (transitionStarted) return;
+
+            transitionStarted = true
+
+            videoFrame.classList.add("cartoon-exit");
+
+
+            // Show comic explosion
+
+            setTimeout(function() {
+
+                transitionOverlay.classList.add("show");
+
+            }, 250);
+
+
+
+            setTimeout(function() {
+
+                window.location.href = "lovemoko.html";
+
+            }, 2100);
+
+        }
+
+
+        // start when end
+
+        video.addEventListener("ended", startTransition);
+
+
+        // restriction
+
+        video.play().catch(function() {
+
+            video.controls = true;
+
+        });
+
+    </script>
+
+</body>
+
+</html>
