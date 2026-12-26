@@ -402,7 +402,6 @@
 
             <video class="my-video" autoplay muted controls playsinline preload="auto">
                 <source src="video.mp4" type="video/mp4">
-                Your browser can't play this video.
             </video>
 
             <h1>Hello to my beautiful baby</h1>
@@ -435,8 +434,6 @@
                     to spend with you.
                 </p>
 
-                <!-- ADD MORE PARAGRAPHS HERE -->
-
                 <p>
                     I hope this little surprise makes you smile.
                     I love you so much!
@@ -447,7 +444,7 @@
             <div class="heart">♥</div>
 
             <a class="scroll-text" href="#memories">
-                Scroll down for a little surprise ↓
+                Scroll down ↓
             </a>
 
         </div>
@@ -455,7 +452,7 @@
     </section>
 
 
-    <!-- SECOND SECTION: PICTURE CARDS -->
+    <!--  PICTURE CARDS -->
 
     <section class="gallery-section" id="memories">
 
@@ -469,36 +466,41 @@
 
             <div class="card">
                 <img src="first.jpg" alt="Picture 1">
-                <h3>My Favorite Person</h3>
-                <p>You make my world brighter </p>
+                <h3>HAHAHHAHAH</h3>
+                <p>firstt meet kinda nervous!!! :></p>
             </div>
 
             <div class="card">
                 <img src="second.jpg" alt="Picture 2">
-                <h3>Beautiful Memories</h3>
-                <p>Every moment with you is special </p>
+                <h3>PhotoBooth</h3>
+                <p>AWS first time photoboot ko with you so wala lang haha.</p>
             </div>
 
             <div class="card">
                 <img src="last.png" alt="Picture 3">
-                <h3>My Happiness</h3>
-                <p>You are my favorite smile </p>
+                <h3>Date sa house wahh</h3>
+                <p>Cuiteeeeee bebiiii, miss you na</p>
             </div>
 
             <div class="card">
                 <video autoplay muted loop playsinline preload="auto" aria-label="Video memory">
                     <source src="card.mp4" type="video/mp4">
                 </video>
-                <h3>My Everything</h3>
-                <p>I am lucky to have you 🌸</p>
+                <h3>NYAAHHHH</h3>
+                <p>
+                    I am lucky to have you 🌸 bebi i love everything from you
+                    please be with me forever. love me forever. always be honest with me this is so much matter for me.
+                    sa part nato napaka saya ko like arang mhie at dhie ang tawagan huhuhu
+                </p>
             </div>
 
+            <!--
             <div class="card">
-                <img src="picture5.jpg" alt="Picture 5">
-                <h3>Always You</h3>
-                <p>And it will always be you </p>
+                <img src="kemerot" alt="Picture 2">
+                <h3>Beautiful Memories</h3>
+                <p>Every moment with you is special </p>
             </div>
-
+            -->
         </div>
 
         <p class="tap-hint">
@@ -516,7 +518,7 @@
 
     <section class="flower-section">
         <h2>Pick a Petal 🌸</h2>
-        <p>Tap a petal to reveal a message.</p>
+        <p>tap mo!</p>
         <div class="flower" id="flower">
             <div class="flower-center">♥</div>
         </div>
@@ -801,7 +803,7 @@
             "I love the way you care.",
             "You feel like home to me.",
             "I can't wait to make more memories with you.",
-            "I love you, today and always. ❤️"
+            "I love you, today and always. "
         ];
 
         const flower = document.getElementById("flower");
@@ -920,6 +922,36 @@
 })();
 </script>
 
+    <style>
+    .gallery-section, .flower-section, .ending { background: transparent; }
+    .flower-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+    .flower-bg span { position: absolute; top: -60px; opacity: 0.6; animation: drift linear infinite; }
+    @keyframes drift {
+        from { transform: translate(0, 0) rotate(0deg); }
+        50% { transform: translate(40px, 55vh) rotate(180deg); }
+        to { transform: translate(-20px, 115vh) rotate(360deg); }
+    }
+</style>
     
+<!-- third script -->
+    <!--pang background -->
+<script>
+(() => {
+    const layer = document.createElement("div");
+    layer.className = "flower-bg";
+    layer.setAttribute("aria-hidden", "true");
+    const flowers = ["🌸", "🌺", "🌷", "💮"];
+    for (let i = 0; i < 24; i++) {
+        const f = document.createElement("span");
+        f.textContent = flowers[i % flowers.length];
+        f.style.left = Math.random() * 100 + "%";
+        f.style.fontSize = 18 + Math.random() * 26 + "px";
+        f.style.animationDuration = 9 + Math.random() * 10 + "s";
+        f.style.animationDelay = -Math.random() * 19 + "s";
+        layer.appendChild(f);
+    }
+    document.body.appendChild(layer);
+})();
+</script>
 </body>
 </html>
