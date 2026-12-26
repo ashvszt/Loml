@@ -656,8 +656,6 @@
             closeModal.focus();
         }
 
-        // CLOSE THE POPUP
-
         function hidePopup() {
             modalVideo.pause();
             imageModal.classList.remove("show");
@@ -666,7 +664,6 @@
         }
 
         // INITIAL CARD ORDER
-
         updateStack();
 
         // START DRAGGING THE FRONT CARD
@@ -688,7 +685,6 @@
         });
 
         // MOVE THE FRONT CARD
-
         stack.addEventListener("pointermove", function(e) {
             if (!activeCard || e.pointerId !== activePointer) return;
 
@@ -770,8 +766,6 @@
             updateStack();
         });
 
-        // CLICK THE FRONT CARD TO OPEN THE PICTURE
-
         stack.addEventListener("click", function(e) {
             if (suppressClick || isAnimating || imageModal.classList.contains("show")) return;
 
@@ -802,16 +796,16 @@
             }
         });
 
-        // FLOWER: change the messages here (one petal per message)
+        // FLOWER
 
         const petalMessages = [
-            "I love your smile.",
-            "You make my days better.",
-            "I'm so proud of you.",
-            "You are my favorite person.",
-            "I love the way you care.",
-            "You feel like home to me.",
-            "I can't wait to make more memories with you.",
+            "Galingan molang palagi :> Proud na proud ako sayo.",
+            "mahalin molang ako at be honest with me. i exchange im gonna love you in the way of mine.",
+            "that song that I dedicated to you",
+            "Merry Christmas and Happy new year!",
+            "Weng weng ni uncle Dags wiwish you amerychristmas",
+            "ikaw ang clairo atako ang hev abi HAHAHAHA",
+            "More memories to come pu huhuhuhu.",
             "I love you, today and always. "
         ];
 
@@ -864,8 +858,6 @@
             });
             nextMessage = 0;
         });
-
-        // FADE IN SECTIONS WHILE SCROLLING
 
         if ("IntersectionObserver" in window) {
             const observer = new IntersectionObserver(entries => {
