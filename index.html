@@ -369,16 +369,16 @@
         video.addEventListener("ended", startTransition);
 
 
-        // autoplay, never show controls
+        // autoplay, 
 const hint = document.createElement("div");
-hint.textContent = "Tap for sound 🔊";
+hint.textContent = "Tap for sounds";
 hint.style.cssText =
     "position:absolute;bottom:30px;left:50%;transform:translateX(-50%);" +
     "z-index:2;padding:10px 20px;border-radius:20px;background:white;" +
     "color:#700b8a;font-weight:bold;white-space:nowrap;pointer-events:none;";
 
 video.play().catch(function() {
-    // sound is blocked, so play muted and ask for a tap
+    // sound is blocked,
     video.muted = true;
     document.querySelector(".scene").appendChild(hint);
     video.play().catch(function() {
@@ -398,10 +398,10 @@ videoFrame.addEventListener("click", function() {
     video.play().catch(function() {});
 });
 
-// if the video can't load, don't get stuck
+// don't get stuck
 video.querySelector("source").addEventListener("error", startTransition);
 
-// replay properly when coming back with the Back button
+// replay properly
 window.addEventListener("pageshow", function(e) {
     if (e.persisted) window.location.reload();
 });
