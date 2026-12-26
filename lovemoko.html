@@ -872,19 +872,54 @@
             });
         }
 
-        csetTimeout(() => {
-    const label = cardVideo.closest(".card").querySelector("p");
-
-    if (cardVideo.networkState === 3) {
-        label.textContent = "TEST: card.mp4 not found or unsupported";
-    } else if (cardVideo.videoWidth === 0) {
-        label.textContent = "TEST: no picture loaded (check format)";
-    } else {
-        label.textContent = "TEST: video is OK " +
-            cardVideo.videoWidth + "x" + cardVideo.videoHeight;
-    }
-}, 4000);
     </script>
+    <!--second script -->
+<script>
+(() => {
+    const main = document.querySelector(".my-video");
+    const popup = document.getElementById("imageModal");
+    const popupVideo = document.getElementById("modalVideo");
+    const cardStack = document.getElementById("cardStack");
 
+    // no controls, keep looping
+    document.querySelectorAll("video").forEach(v => {
+        v.controls = false;
+        v.loop = true;
+        v.playsInline = true;
+        v.disablePictureInPicture = true;
+    });
+
+    // autoplay (browsers only allow it when muted)
+    const background = [main, ...cardStack.querySelectorAll("video")];
+    const playAll = () => background.forEach(v => {
+        if (v === main && popup.classList.contains("show")) return;
+        v.play().catch(() => {});
+    });
+    background.forEach(v => v.muted = true);
+    playAll();
+
+    // if the phone blocks autoplay, start on the first touch
+    document.addEventListener("pointerup", playAll, { once: true });
+
+    // tap the top video to turn sound on or off
+    main.addEventListener("click", () => {
+        main.muted = !main.muted;
+        main.play().catch(() => {});
+    });
+
+    // bug: a video card froze after swiping
+    new MutationObserver(playAll).observe(cardStack, { childList: true });
+
+    // bug: the top video stayed paused after closing the popup
+    new MutationObserver(() => {
+        if (!popup.classList.contains("show")) {
+            popupVideo.pause();
+            playAll();
+        }
+    }).observe(popup, { attributes: true, attributeFilter: ["class"] });
+})();
+</script>
+
+    
 </body>
 </html>
